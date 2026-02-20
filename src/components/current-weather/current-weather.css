@@ -1,0 +1,53 @@
+.weather{
+    width: 300px;
+    border-radius: 0 16px 0 16px;
+    box-shadow: 10px -2px 20px 2px rgb(0 0 0 / 30%);
+    color: #fff;
+    background-color: #333;
+    margin: 20px auto 0 auto;
+    padding: 0 20px 20px 20px;
+
+}
+.top,.bottom{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.temprature{
+    font-weight: 600;
+    font-size: 70px;
+    width: auto;
+    letter-spacing: -5px;
+    margin: 10px 0;
+}
+.details{
+    width: 100%;
+    padding-left: 25px;
+    
+}
+
+.parameter-row{
+    display: flex;
+    justify-content: space-between;
+}
+.parameter-label-titlt{
+    font-weight: 600;
+    color: #947e7e;
+}
+
+.parameter-label{
+    font-weight: 400;
+    text-align: left;
+    font-size: 12px;
+    color: #868bd6;
+}
+
+.parameter-value{
+    font-weight: 600;
+    text-align: right;
+    font-size: 12px;
+    color: #868bd6;
+}
+.weather-description{
+    color: rgb(120, 136, 120);
+}
