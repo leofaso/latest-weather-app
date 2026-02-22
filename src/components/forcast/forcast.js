@@ -1,64 +1,65 @@
-import { Accordion, AccordionItem, AccordionItemButton, AccordionItemHeading, AccordionItemPanel } from "react-accessible-accordion";
-import './forcast.css'
+import "./forcast.css";
 
-const WEEK_DAYS = ['Monday', 'Tuesday', 'Wednsaday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const WEEK_DAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 
-const Forcast = ({data})=>{
-    const dayInAWeek = new Date().getDay();
-    const forcastdays = WEEK_DAYS.slice(dayInAWeek, WEEK_DAYS.length).concat(WEEK_DAYS.slice(0, dayInAWeek));
-    
+const Forcast = ({ data }) => {
+  const dayInAWeek = new Date().getDay();
 
+  // Map unique dates (YYYY-MM-DD) to one item per day
+  const uniqueDays = [];
+  const dailyData = [];
 
-return (
-    <>
-    <label className="title">Daily Weather Forcast</label>
-    <Accordion allowZeroExpanded>
-        {data.list.splice(0, 7).map((item, index) =>(
-            <AccordionItem key={index}>
-                <AccordionItemHeading>
-                    <AccordionItemButton>
-                        <div className="daily-item">
-                            <img alt="wearther" className="icon-small" src={`icons/${item.weather[0].icon}.png`}/>
-                            <label className="days">{forcastdays[index]}</label>
-                             <label className="description">{item.weather[0].description}</label>
-                              <label className="min_max">{Math.round(item.main.temp_min)}°C / {Math.round(item.main.temp_max)}°C</label>
-                        </div>
-                    </AccordionItemButton>
-                </AccordionItemHeading>
-                <AccordionItemPanel>
-                    <div className="daily-details-grid">
-                       <div className="daily-details-grid-item">
-                           <label>pressure: </label>
-                           <label className="leo">{item.main.pressure} hPa</label>
-                       </div>
-                        <div className="daily-details-grid-item">
-                           <label className="leoneal">Humidity: </label>
-                           <label>{item.main.humidity}%</label>
-                       </div>
-                        <div className="daily-details-grid-item">
-                           <label>clouds: </label>
-                           <label className="leo">{item.clouds.all}%</label>
-                       </div>
-                        <div className="daily-details-grid-item">
-                           <label className="leoneal">Feels like: </label>
-                           <label>{Math.round(item.main.feels_like)}°C</label>
-                       </div>
-                       <div className="daily-details-grid-item">
-                           <label>sea level: </label>
-                           <label  className="leo">{item.main.sea_level} hPa</label>
-                       </div>
-                        <div className="daily-details-grid-item">
-                           <label className="leoneal">wind speed: </label>
-                           <label>{Math.round(item.wind.speed)} m/s</label>
-                       </div>
-                       
-                    </div>
-                </AccordionItemPanel>
-            </AccordionItem>
-        )) }
+  data.list.forEach((item) => {
+    const date = item.dt_txt.split(" ")[0]; // get YYYY-MM-DD
+    if (!uniqueDays.includes(date)) {
+      uniqueDays.push(date);
+      dailyData.push(item);
+    }
+  });
 
-    </Accordion>
-    </>
-)
-}
+  // Build weekday labels starting from today
+  const forecastDays = WEEK_DAYS
+    .slice(dayInAWeek)
+    .concat(WEEK_DAYS.slice(0, dayInAWeek));
+
+  return (
+    <div className="forecast-wrapper">
+      <h2 className="title">7-Day Forecast</h2>
+
+      <div className="forecast-grid">
+        {dailyData.slice(0, 7).map((item, index) => (
+          <div className="forecast-card" key={index}>
+            <h3>{forecastDays[index]}</h3>
+
+            <img
+              src={`icons/${item.weather[0].icon}.png`}
+              alt={item.weather[0].description}
+              className="icon-small"
+            />
+
+            <p className="desc">{item.weather[0].description}</p>
+
+            <p className="temp">
+              {Math.round(item.main.temp_min)}° / {Math.round(item.main.temp_max)}°
+            </p>
+
+            <div className="mini-details">
+              <span>💧 {item.main.humidity}%</span>
+              <span>🌬 {Math.round(item.wind.speed)} m/s</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export default Forcast;

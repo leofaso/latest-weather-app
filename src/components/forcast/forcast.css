@@ -1,73 +1,73 @@
-.title{
-    font-size: 23px;
-    font-weight: 700;
-     margin-left: 15px;
+.forecast-wrapper {
+  margin-top: 20px;
+  color: white;
 }
 
-.daily-item{
-    background-color: #4e3d3d;
-    border-radius: 15px;
-    height: 50px;
-    margin: 5px;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    font-size: 14px;
-    padding: 5px 20px;
-    color: white;
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
 }
 
-.icon-small{
-    width: 40px;
+/* 3-Column Grid Layout */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-.days{
-    font-weight: 600;
-    flex: 1 1;
-    margin-left: 15px;
+/* Forecast Card */
+.forecast-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  transition: 0.3s ease;
 }
 
-.description{
-    flex: 1 1;
-    margin-right: 15px;
-    text-align: right;
+.forecast-card:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.3);
 }
 
-.min_max{
-    color: #d0cccc;
+.forecast-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
 }
 
-.daily-details-grid{
-    grid-row-gap: 0;
-    grid-column-gap: 15px;
-    column-gap: 15px;
-    display: grid;
-    flex: 1 1;
-    grid-template-columns: auto auto;
-    padding: 5px 15px;
-    /* text-align: right; */
+.icon-small {
+  width: 60px;
+  margin: 10px 0;
 }
 
-.daily-details-grid-item{
-    display: flex;
-    height: 30px;
-    justify-content: space-between;
-    align-items: center;
-}
-.leo{
-    margin-right: 45px;
+.desc {
+  font-size: 14px;
+  opacity: 0.9;
 }
 
-.leoneal{
-    margin-left: 45px;
+.temp {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 8px 0;
 }
 
-.daily-details-grid-item label:first-child{
-    color: #3f3d3d;
-    font-weight: 500;
+.mini-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  opacity: 0.8;
 }
 
-.daily-details-grid-item label:last-child{
-    color: #212121;
-    font-weight: 600;
+/* Responsive */
+@media (max-width: 992px) {
+  .forecast-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .forecast-grid {
+    grid-template-columns: 1fr;
+  }
 }

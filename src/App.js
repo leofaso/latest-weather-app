@@ -6,36 +6,45 @@ import { WEATHER_API_URL, WEATHER_API_KEY } from './api';
 import { useState } from 'react';
 
 function App() {
-
   const [currentweather, setCurrentWeather] = useState(null);
-  const [forecast, setforecast] = useState(null);
-  const handleOnSearchChange =(searchData)=>{
-  const [lat, lon] = searchData.value.split(",");
+  const [forecast, setForecast] = useState(null);
 
-  const CurrentWeatherfetch = fetch(`${WEATHER_API_URL}/weather?lat=${lat}&lon=${lon}&appid=${WEATHER_API_KEY}&units=metric`);
-   const forecastfetch = fetch(`${WEATHER_API_URL}/forecast?lat=${lat}&lon=${lon}&appid=${WEATHER_API_KEY}&units=metric`);
+  const handleOnSearchChange = (searchData) => {
+    const [lat, lon] = searchData.value.split(",");
 
-       Promise.all([CurrentWeatherfetch,forecastfetch])
-       .then(async(response)=> {
-          const currentResponse = await response[0].json();
-          const forecastResponse = await response[1].json();
+    const currentWeatherFetch = fetch(
+      `${WEATHER_API_URL}/weather?lat=${lat}&lon=${lon}&appid=${WEATHER_API_KEY}&units=metric`
+    );
 
-          setCurrentWeather ({ city: searchData.label, ...currentResponse});
-          setforecast({ city: searchData.label, ...forecastResponse});
+    const forecastFetch = fetch(
+      `${WEATHER_API_URL}/forecast?lat=${lat}&lon=${lon}&appid=${WEATHER_API_KEY}&units=metric`
+    );
 
-       })
-       .catch((err)=> console.log(err));
+    Promise.all([currentWeatherFetch, forecastFetch])
+      .then(async (response) => {
+        const currentResponse = await response[0].json();
+        const forecastResponse = await response[1].json();
 
-  }
-  console.log(currentweather);
-  console.log(forecast);
-
+        setCurrentWeather({ city: searchData.label, ...currentResponse });
+        setForecast({ city: searchData.label, ...forecastResponse });
+      })
+      .catch((err) => console.log(err));
+  };
 
   return (
-    <div className="container">
-      <Search onSearchChange={handleOnSearchChange}/>
-      {currentweather && <CurrentWeather data={currentweather}/>}
-      {forecast && <Forcast data={forecast}/>}
+    <div className="app-wrapper">
+      <div className="overlay">
+        <div className="container">
+          <h1 className="app-title">Weather Forecast App</h1>
+
+          <Search onSearchChange={handleOnSearchChange} />
+
+          <div className="weather-grid">
+            {currentweather && <CurrentWeather data={currentweather} />}
+            {forecast && <Forcast data={forecast} />}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
